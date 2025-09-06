@@ -1,0 +1,91 @@
+{% extends 'usuarios/base.html' %}
+
+{% block content %}
+    {% if messages %}
+        <ul>
+        {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+    <form action="{% url 'cadastrar_usuario' %}" method="post">
+        {% csrf_token %}
+        <div style="text-align: center" class="container">
+            <h1>Cadastro de Usuário</h1>
+
+            Nome <input class="form-control-sm" type="text" name="nome" required>
+            E-mail <input class="form-control-sm" type="email" name="email" placeholder="seuemail@sicredi.com.br" required>
+
+            <label class="form-control-sm" for="turno">Turno</label>
+            <select id="turno-select" name="turno" required onchange="toggleHorario()">
+                <option value="">--Selecione--</option>
+                <option value="diurno">Diurno</option>
+                <option value="noite">Noite</option>
+                <option value="madrugada">Madrugada</option>
+            </select><br><br>
+
+            <div id="horario-container" style="display: none;">
+                <label for="horario">Escolha o horário para o turno Diurno:</label>
+                <select id="horario-select" name="horario">
+                    <option value="07:00-16:00">07:00 até 16:00</option>
+                    <option value="08:00-17:00">08:00 até 17:00</option>
+                    <option value="09:00-18:00">09:00 até 18:00</option>
+                    <option value="10:00-19:00">10:00 até 19:00</option>
+                </select>
+            </div>
+
+            <!-- campo hidden para horários fixos -->
+            <input type="hidden" id="horario-hidden" name="horario" value="">
+
+            <br>
+
+            <!-- 🔹 Novo campo Padrão -->
+            <label for="padrao">Padrão:</label>
+            <select id="padrao" name="padrao" class="form-control-sm" required>
+                <option value="">--Selecione--</option>
+                <option value="padrao_mariana">Padrao - Mariana</option>
+                <option value="padrao_jean">Padrao - Jean</option>
+                <option value="padrao_luyne">Padrao - Luyne</option>
+                <option value="padrao_william">Padrao - William</option>
+                <option value="padrao_victor">Padrao - Victor</option>
+                <option value="padrao_jussana">Padrao - Jussana</option>
+                <option value="noturno_um">Noturno - Gus e Veronez</option>
+                <option value="noturno_dois">Noturno - Galvao e Lucas</option>
+                <option value="noturno_tres">Noturno - Bruno e Savia</option>
+            </select>
+
+            <br><br>
+            <button class="form-control-sm" type="submit">Enviar</button>
+        </div>
+    </form>
+
+    <script>
+        function toggleHorario() {
+            const turno = document.getElementById('turno-select').value;
+            const horarioContainer = document.getElementById('horario-container');
+            const horarioHidden = document.getElementById('horario-hidden');
+            const horarioSelect = document.getElementById('horario-select');
+
+            if (turno === 'diurno') {
+                horarioContainer.style.display = 'block';
+                horarioHidden.value = horarioSelect.value;  // Vai pegar do select visível
+            } else {
+                horarioContainer.style.display = 'none';
+                if (turno === 'madrugada') {
+                    horarioHidden.value = '23:30-08:03';
+                } else if (turno === 'noite') {
+                    horarioHidden.value = '19:00-02:30';
+                } else {
+                    horarioHidden.value = '';
+                }
+            }
+        }
+
+        // Atualiza o hidden quando mudar o horário
+        document.getElementById('horario-select').addEventListener('change', function() {
+            document.getElementById('horario-hidden').value = this.value;
+        });
+
+        document.addEventListener('DOMContentLoaded', toggleHorario);
+    </script>
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends 'usuarios/base.html' %}
+
+{% block content %}
+    {% if messages %}
+        <ul>
+        {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+    <form action="{% url 'listar_usuarios' %}" method="post">
+        {% csrf_token %}
+        <div style="text-align: center" class="container">
+        <h1>
+            Cadastro de Usuário
+        </h1>
+            <!-- Formulario de cadastro -->
+        Nome <input class="form-control-sm" type="text" name="nome">
+        E-mail <input class="form-control-sm" type="email" name="email" placeholder="seuemail@sicredi.com.br">
+        <label class="form-control-sm" for="turno" name="turno">Turno</label>
+        <select name="turno" required>
+            <option value="diurno">Diurno</option>
+            <option value="noite">Noite</option>
+            <option value="madrugada">Madrugada</option>
+        </select>
+        <button class="form-control-sm">Enviar</button>
+    </div>
+    </form>
+
+
+{% endblock %}

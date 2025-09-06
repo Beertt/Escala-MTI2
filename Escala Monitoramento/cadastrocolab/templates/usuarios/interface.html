@@ -1,0 +1,98 @@
+{% extends 'usuarios/base.html' %}
+
+{% block content %}
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f9f9f9;
+    margin: 0;
+    padding: 0;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    gap: 30px;
+    text-align: center;
+  }
+
+  h1 {
+    color: #333;
+    font-size: 36px;
+    margin-bottom: 10px;
+  }
+
+  p {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 40px;
+  }
+
+  ul {
+    display: flex;
+    gap: 25px;
+    padding: 0;
+    margin: 0;
+    list-style: none;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  ul li {
+    width: 220px;
+    height: 120px;
+    background: linear-gradient(135deg, #ffffff, #e0e7ff);
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  }
+
+  ul li:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    background: linear-gradient(135deg, #e0e7ff, #c7d2fe);
+  }
+
+  ul li a {
+    color: #1e293b;
+    font-size: 20px;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    padding: 10px;
+  }
+
+  ul li:nth-child(2) {
+    background: linear-gradient(135deg, #d1fae5, #a7f3d0); /* verde suave */
+  }
+
+  ul li:nth-child(2):hover {
+    background: linear-gradient(135deg, #a7f3d0, #6ee7b7);
+  }
+
+  ul li:nth-child(3) {
+    background: linear-gradient(135deg, #fef9c3, #fef08a); /* amarelo suave */
+  }
+
+  ul li:nth-child(3):hover {
+    background: linear-gradient(135deg, #fef08a, #fde047);
+  }
+</style>
+
+<div class="container">
+    <h1>Bem-vindo!</h1>
+    <p>Escolha uma das opções abaixo:</p>
+
+    <ul>
+        <li><a href="{% url 'escala' %}">Ver escala completa</a></li>
+        <li><a href="{% url 'cadastrar_usuario' %}">Cadastro de Usuário</a></li>
+        <li><a href="{% url 'listar_usuarios' %}">Tabela de Usuários</a></li>
+    </ul>
+</div>
+{% endblock %}

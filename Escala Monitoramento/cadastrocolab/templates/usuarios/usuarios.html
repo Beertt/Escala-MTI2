@@ -1,0 +1,123 @@
+{% extends 'usuarios/base.html' %}
+
+{% block content %}
+<div class="container">
+
+    <h1>Usuários cadastrados</h1>
+
+    {% if messages %}
+      <ul>
+        {% for message in messages %}
+          <li class="{{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% if usuarios %}
+        <table class="table table-bordered table-striped">
+            <thead>
+              <tr>
+                  <th>id</th>
+                  <th>nome</th>
+                  <th>email</th>
+                  <th>turno</th>
+                  <th>horário</th>
+                  <th>padrão</th> <!-- Correção aqui -->
+                  <th>Ativo</th>
+                  <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+            {% for usuario in usuarios %}
+            <tr data-usuario-id="{{ usuario.id_usuario }}">
+                <td>{{ usuario.id_usuario }}</td>
+                <td>
+                  <form method="post" action="{% url 'editar_usuario' usuario.id_usuario %}">
+                    {% csrf_token %}
+                    <input type="text" name="nome" value="{{ usuario.nome }}" required class="form-control form-control-sm" style="width: 150px;">
+                </td>
+                <td>
+                    <input type="email" name="email" value="{{ usuario.email }}" required class="form-control form-control-sm" style="width: 200px;">
+                </td>
+                <td>
+                    <select name="turno" required class="form-control form-control-sm turno-select" style="width: 130px;">
+                      <option value="diurno" {% if usuario.turno == "diurno" %}selected{% endif %}>Diurno</option>
+                      <option value="noite" {% if usuario.turno == "noite" %}selected{% endif %}>Noite</option>
+                      <option value="madrugada" {% if usuario.turno == "madrugada" %}selected{% endif %}>Madrugada</option>
+                    </select>
+                </td>
+                <td>
+                    <!-- Campo horário: só aparece se turno diurno -->
+                    <select name="horario" class="form-control form-control-sm horario-select" style="width: 150px; display: none;">
+                      <option value="07:00-16:00" {% if usuario.horario == "07:00-16:00" %}selected{% endif %}>07:00 até 16:00</option>
+                      <option value="08:00-17:00" {% if usuario.horario == "08:00-17:00" %}selected{% endif %}>08:00 até 17:00</option>
+                      <option value="09:00-18:00" {% if usuario.horario == "09:00-18:00" %}selected{% endif %}>09:00 até 18:00</option>
+                      <option value="10:00-19:00" {% if usuario.horario == "10:00-19:00" %}selected{% endif %}>10:00 até 19:00</option>
+                    </select>
+                    <!-- Campo horário fixo para noite/madrugada (readonly) -->
+                    <input type="text" class="form-control form-control-sm horario-fixo" style="width: 150px; display:none;" readonly>
+                </td>
+                <td>
+                    {{ usuario.get_padrao_display|default:"-" }}
+                </td>
+                <td>
+                    <input type="checkbox" name="ativo" value="true" {% if usuario.ativo %}checked{% endif %}>
+                </td>
+                <td>
+                    <button type="submit" class="btn btn-primary btn-sm">Salvar</button>
+                  </form>
+
+                  <!-- Form para remover -->
+                  <form method="post" action="{% url 'remover_usuarios' usuario.id_usuario %}" style="display:inline;">
+                      {% csrf_token %}
+                      <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Tem certeza que gostaria de remover este usuário?')">Remover</button>
+                  </form>
+                </td>
+            </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>Nenhum usuário cadastrado.</p>
+    {% endif %}
+</div>
+
+<script>
+  function atualizaCamposHorario() {
+    document.querySelectorAll('tr[data-usuario-id]').forEach(tr => {
+      const turnoSelect = tr.querySelector('.turno-select');
+      const horarioSelect = tr.querySelector('.horario-select');
+      const horarioFixo = tr.querySelector('.horario-fixo');
+
+      if (!turnoSelect || !horarioSelect || !horarioFixo) return;
+
+      if (turnoSelect.value === 'diurno') {
+        horarioSelect.style.display = 'inline-block';
+        horarioFixo.style.display = 'none';
+      } else {
+        horarioSelect.style.display = 'none';
+        horarioFixo.style.display = 'inline-block';
+
+        // Define o valor fixo do horário dependendo do turno
+        if (turnoSelect.value === 'noite') {
+          horarioFixo.value = '18:00-02:30';
+        } else if (turnoSelect.value === 'madrugada') {
+          horarioFixo.value = '23:30-08:03';
+        } else {
+          horarioFixo.value = '';
+        }
+      }
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    atualizaCamposHorario();
+    document.querySelectorAll('.turno-select').forEach(select => {
+      select.addEventListener('change', () => {
+        atualizaCamposHorario();
+      });
+    });
+  });
+</script>
+
+{% endblock %}

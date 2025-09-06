@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous">
+
+    <title>Escala MTI</title>
+    <style>
+      /* Navbar maior e estilizada */
+      .navbar-custom {
+        background-color: #28a745; /* verde suave */
+        padding: 1rem 2rem; /* aumentar altura */
+      }
+
+      .navbar-brand a {
+        color: #fff;
+        font-weight: bold;
+        font-size: 1.8rem;
+        text-decoration: none;
+      }
+
+      .navbar-right {
+        display: flex;
+        gap: 12px;
+      }
+
+      .navbar-right .btn-custom {
+        background-color: #fff;
+        color: #28a745;
+        font-weight: bold;
+        border-radius: 12px;
+        padding: 0.4rem 1rem;
+        text-decoration: none;
+        transition: background 0.3s, color 0.3s;
+      }
+
+      .navbar-right .btn-custom:hover {
+        background-color: #28a745;
+        color: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-custom">
+      <div class="container-fluid">
+        <span class="navbar-brand"><a href="{% url 'home' %}">Escala MTI</a></span>
+        <div class="ms-auto navbar-right">
+          <a href="#" class="btn-custom">Usuário</a>
+          <a href="#" class="btn-custom">Sair</a>
+        </div>
+      </div>
+    </nav>
+
+    {% block content %}
+    {% endblock %}
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
+  </body>
+</html>
